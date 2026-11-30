@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  font-family: 'Prompt', sans-serif;
+}
+
+body {
+  background-color: #F0F7FF;
+  color: #1E3A5F;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* แถบเมนูด้านบน (Navbar) */
+.navbar-custom {
+  background-color: #B8D8F8 !important;
+  box-shadow: 0 2px 10px rgba(30, 58, 95, 0.08);
+}
+
+.navbar-custom .navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #0F2C59 !important;
+}
+
+.navbar-custom .nav-link {
+  color: #1E3A5F !important;
+  font-weight: 500;
+  border-radius: 20px;
+  padding: 8px 16px !important;
+  margin: 2px;
+  transition: all 0.25s ease;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link.active {
+  background-color: #FFFFFF !important;
+  color: #0066CC !important;
+  box-shadow: 0 2px 6px rgba(0, 102, 204, 0.12);
+}
+
+.btn-login-nav {
+  background-color: #3A86FF !important;
+  color: #FFFFFF !important;
+}
+
+.btn-login-nav:hover {
+  background-color: #2563EB !important;
+  color: #FFFFFF !important;
+}
+
+/* การ์ดและปุ่ม */
+.custom-card {
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  box-shadow: 0 4px 15px rgba(30, 58, 95, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.custom-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(30, 58, 95, 0.12);
+}
+
+.custom-card img {
+  height: 210px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.btn-pastel {
+  background-color: #B8D8F8;
+  color: #0F2C59;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  transition: 0.25s;
+}
+
+.btn-pastel:hover {
+  background-color: #3A86FF;
+  color: #FFFFFF;
+}
+
+/* หัวข้อหลัก */
+.section-heading {
+  color: #0F2C59;
+  font-weight: 700;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.section-heading::after {
+  content: '';
+  width: 70px;
+  height: 4px;
+  background-color: #60A5FA;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+/* ส่วนท้ายเว็บ */
+footer {
+  background-color: #B8D8F8;
+  color: #0F2C59;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: auto;
+}

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สถานที่ท่องเที่ยวทั้ง 8 อำเภอ - เที่ยวบ้านเรา</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .district-badge {
+      background-color: #E0EFFE;
+      color: #0056B3;
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 12px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .search-box-wrapper {
+      background-color: #FFFFFF;
+      padding: 16px;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(30, 58, 95, 0.06);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- แถบเมนูด้านบน -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">🌊 เที่ยวบ้านเรา</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+          <li class="nav-item"><a class="nav-link active" href="places.html">ที่เที่ยว</a></li>
+          <li class="nav-item"><a class="nav-link" href="food.html">อาหาร</a></li>
+          <li class="nav-item"><a class="nav-link" href="plan.html">วางแผนเที่ยว</a></li>
+          <li class="nav-item"><a class="nav-link" href="travel.html">ข้อมูลการเดินทาง</a></li>
+          <li class="nav-item ms-lg-2"><a class="nav-link btn-login-nav" href="login.html">เข้าสู่ระบบ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- เนื้อหาหลัก แบ่งซ้าย-ขวา -->
+  <main class="container my-4">
+    <h1 class="text-center section-heading mb-3">สถานที่ท่องเที่ยวทั้ง 8 อำเภอ จ.ประจวบคีรีขันธ์</h1>
+    <p class="text-center text-muted mb-4">เลือกอำเภอหรือพิมพ์ชื่ออำเภอและสถานที่ที่ต้องการค้นหา พร้อมดูพิกัดแผนที่ได้ทันที</p>
+
+    <div class="row g-4">
+      <!-- ฝั่งซ้าย: ช่องค้นหา + ตัวเลือกอำเภอ + การ์ดสถานที่ -->
+      <div class="col-lg-7">
+        <div class="search-box-wrapper mb-4">
+          <div class="row g-2">
+            <div class="col-md-5">
+              <select id="districtSelect" class="form-select form-select-lg rounded-3 border-primary-subtle" onchange="filterPlaces()">
+                <option value="all">📍 ทุกอำเภอ (18 แห่ง)</option>
+                <option value="อ.เมืองประจวบคีรีขันธ์">อ.เมืองประจวบคีรีขันธ์ (4)</option>
+                <option value="อ.หัวหิน">อ.หัวหิน (3)</option>
+                <option value="อ.ปราณบุรี">อ.ปราณบุรี (2)</option>
+                <option value="อ.สามร้อยยอด">อ.สามร้อยยอด (2)</option>
+                <option value="อ.กุยบุรี">อ.กุยบุรี (2)</option>
+                <option value="อ.ทับสะแก">อ.ทับสะแก (2)</option>
+                <option value="อ.บางสะพาน">อ.บางสะพาน (2)</option>
+                <option value="อ.บางสะพานน้อย">อ.บางสะพานน้อย (1)</option>
+              </select>
+            </div>
+            <div class="col-md-7">
+              <div class="input-group input-group-lg">
+                <span class="input-group-text bg-light border-primary-subtle">🔍</span>
+                <input type="text" id="searchInput" class="form-control border-primary-subtle" placeholder="พิมพ์ชื่ออำเภอ หรือสถานที่..." onkeyup="filterPlaces()">
+              </div>
+            </div>
+          </div>
+          <div class="mt-2 d-flex justify-content-between align-items-center">
+            <small class="text-muted" id="resultCounter">กำลังแสดงสถานที่ท่องเที่ยวทั้งหมด 18 แห่ง</small>
+            <button type="button" class="btn btn-link btn-sm text-decoration-none p-0" onclick="resetFilter()">ล้างการค้นหา</button>
+          </div>
+        </div>
+
+        <!-- รายการสถานที่ทั้ง 8 อำเภอ (18 แห่ง) -->
+        <div class="row g-3" id="placesList">
+
+          <!-- ================= อ.เมืองประจวบคีรีขันธ์ ================= -->
+          <div class="col-md-6 place-item" data-district="อ.เมืองประจวบคีรีขันธ์">
+            <div class="card custom-card h-100">
+              <img src="images/aomanow.jpg" style="height: 180px;" alt="อ่าวมะนาว">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <span class="district-badge">อ.เมืองประจวบคีรีขันธ์</span>
+                  <h5 class="fw-bold" style="color: #0F2C59;">อ่าวมะนาว</h5>
+                  <p class="text-muted small">ชายหาดโค้งสวย น้ำทะเลใส ปลอดภัย อยู่ในเขตกองบิน 5 เหมาะแก่การพักผ่อนและเล่นน้ำ</p>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-pastel btn-sm w-50" onclick="updateMap('อ่าวมะนาว (อ.เมืองประจวบฯ)', 'https://maps.google.com/maps?q=อ่าวมะนาว%20ประจวบคีรีขันธ์&t=&z=15&ie=UTF8&iwloc=&output=embed')">📍 ดูแผนที่</button>
+                  <a href="plan.html" class="btn btn-outline-primary btn-sm w-50 rounded-3">เพิ่มลงแผน</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 place-item" data-district="อ.เมืองประจวบคีรีขันธ์">
+            <div class="card custom-card h-100">
+              <img src="images/KLM.jpg" style="height: 180px;" alt="เขาล้อมหมวก">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <span class="district-badge">อ.เมืองประจวบคีรีขันธ์</span>
+                  <h5 class="fw-bold" style="color: #0F2C59;">เขาล้อมหมวก</h5>
+                  <p class="text-muted small">จุดชมวิว 360 องศา เห็นทั้งอ่าวมะนาวและอ่าวประจวบ พร้อมชมฝูงค่างแว่นถิ่นใต้แสนน่ารัก</p>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-pastel btn-sm w-50" onclick="updateMap('เขาล้อมหมวก (อ.เมืองประจวบฯ)', 'https://maps.google.com/maps?q=เขาล้อมหมวก%20ประจวบคีรีขันธ์&t=&z=15&ie=UTF8&iwloc=&output=embed')">📍 ดูแผนที่</button>
+                  <a href="plan.html" class="btn btn-outline-primary btn-sm w-50 rounded-3">เพิ่มลงแผน</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 place-item" data-district="อ.เมืองประจวบคีรีขันธ์">
+            <div class="card custom-card h-100">
+              <img src="images/sapanpla.jpg" style="height: 180px;" alt="สะพานปลาอ่าวประจวบ">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <span class="district-badge">อ.เมืองประจวบคีรีขันธ์</span>
+                  <h5 class="fw-bold" style="color: #0F2C59;">สะพานปลาอ่าวประจวบ</h5>
+                  <p class="text-muted small">จุดเดินเล่นรับลมทะเล ชมวิวพระอาทิตย์ขึ้นยามเช้าและวิถีชีวิตชาวประมงริมอ่าวประจวบ</p>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-pastel btn-sm w-50" onclick="updateMap('สะพานปลาอ่าวประจวบ (อ.เมืองประจวบฯ)', 'https://maps.google.com/maps?q=สะพานปลาอ่าวประจวบ&t=&z=15&ie=UTF8&iwloc=&output=embed')">📍 ดูแผนที่</button>
+                  <a href="plan.html" class="btn btn-outline-primary btn-sm w-50 rounded-3">เพิ่มลงแผน</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 place-item" data-district="อ.เมืองประจวบคีรีขันธ์">
+            <div class="card custom-card h-100">
+              <img src="images/lukmuang.jpg" style="height: 180px;" alt="ศาลหลักเมืองประจวบคีรีขันธ์">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <span class="district-badge">อ.เมืองประจวบคีรีขันธ์</span>
+                  <h5 class="fw-bold" style="color: #0F2C59;">ศาลหลักเมือง & วัดธรรมิการาม (เขาช่องกระจก)</h5>
+                  <p class="text-muted small">สักการะศาลหลักเมืองศิลปะลพบุรีใจกลางเมือง และเดินขึ้นบันไดชมวิวเมืองสามอ่าวบนเขาช่องกระจก</p>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-pastel btn-sm w-50" onclick="updateMap('ศาลหลักเมืองประจวบคีรีขันธ์ (อ.เมืองประจวบฯ)', 'https://maps.google.com/maps?q=ศาลหลักเมืองประจวบคีรีขันธ์&t=&z=16&ie=UTF8&iwloc=&output=embed')">📍 ดูแผนที่</button>
+                  <a href="plan.html" class="btn btn-outline-primary btn-sm w-50 rounded-3">เพิ่มลงแผน</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= อ.หัวหิน ================= -->
+          <div class="col-md-6 place-item" data-district="อ.หัวหิน">
+            <div class="card custom-card h-100">
+              <img src="images/88.jpg" style="height: 180px;" alt="ชายหาดหัวหิน">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <span class="district-badge">อ.หัวหิน</span>
+                  <h5 class="fw-bold" style="color: #0F2C59;">ชายหาดหัวหิน & สถานีรถไฟหัวหิน</h5>
+                  <p class="text-muted small">เมืองตากอากาศยอดนิยม ชมสถาปัตยกรรมสถานีรถไฟคลาสสิก เดินเล่นริมหาดทรายขาวและตลาดโต้รุ่ง</p>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-pastel btn-sm w-50" onclick="updateMap('ชายหาดหัวหิน (อ.หัวหิน)', 'https://maps.google.com/maps?q=ชายหาดหัวหิน%20ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed')">📍 ดูแผนที่</button>
+                  <a href="plan.html" class="btn btn-outline-primary btn-sm w-50 rounded-3">เพิ่มลงแผน</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 place-item" data-district="อ.หัวหิน">
+            <div class="card custom-card h-100">
+              <img src="images/99.jpg" style="height: 180px;" alt="อุทยานราชภักดิ์">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <span class="district-badge">อ.หัวหิน</span>
+                  <h5 class="fw-bold" style="color: #0F2C59;">อุทยานราชภักดิ์</h5>
+                  <p class="text-muted small">สักการะพระบรมราชานุสาวรีย์สมเด็จพระบูรพกษัตริย์แห่งสยาม 7 พระองค์ ท่ามกลางทิวเขาสวยงาม</p>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-pastel btn-sm w-50" onclick="updateMap('อุทยานราชภักดิ์ (อ.หัวหิน)', 'https://maps.google.com/maps?q=อุทยานราชภักดิ์%20หัวหิน&t=&z=14&ie=UTF8&iwloc=&output=embed')">📍 ดูแผนที่</button>
+                  <a href="plan.html" class="btn btn-outline-primary btn-sm w-50 rounded-3">เพิ่มลงแผน</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 place-item" data-district="อ.หัวหิน">
+            <div class="card custom-card h-100">
+              <img src="images/788.jpg" style="height: 180px;" alt="วัดห้วยมงคล">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <span class="district-badge">อ.หัวหิน</span>
+                  <h5 class="fw-bold" style="color: #0F2C59;">วัดห้วยมงคล & ตลาดน้ำหัวหินสามพันนาม</h5>
+                  <p class="text-muted small">กราบขอพรหลวงปู่ทวดองค์ใหญ่ที่สุดในโลก และเดินเที่ยวชิมของอร่อยบรรยากาศย้อนยุค</p>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-pastel btn-sm w-50" onclick="updateMap('วัดห้วยมงคล (อ.หัวหิน)', 'https://maps.google.com/maps?q=วัดห้วยมงคล%20หัวหิน&t=&z=14&ie=UTF8&iwloc=&output=embed')">📍 ดูแผนที่</button>
+                  <a href="plan.html" class="btn btn-outline-primary btn-sm w-50 rounded-3">เพิ่มลงแผน</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= อ.ปราณบุรี ================= -->
+          <div class="col-md-6 place-item" data-district="อ.ปราณบุรี">
+            <div class="card custom-card h-100">
+              <img src="images/256.jpg" style="height: 180px;" alt="วนอุทยานปราณบุรี">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <span class="district-badge">อ.ปราณบุรี</span>
+                  <h5 class="fw-bold" style="color: #0F2C59;">วนอุทยานปราณบุรี</h5>
+                  <p class="text-muted small">เดินสะพานไม้ศึกษาธรรมชาติป่าชายเลนสีเขียวขจี พร้อมล่องเรือชมวิถีประมงปากน้ำปราณ</p>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-pastel btn-sm w-50" onclick="updateMap('วนอุทยานปราณบุรี (อ.ปราณบุรี)', 'https://maps.google.com/maps?q=วนอุทยานปราณบุรี%20ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed')">📍 ดูแผนที่</button>
+                  <a href="plan.html" class="btn btn-outline-primary btn-sm w-50 rounded-3">เพิ่มลงแผน</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 place-item" data-district="อ.ปราณบุรี">
+            <div class="card custom-card h-100">
+              <img src="images/82.jpg" style="height: 180px;" alt="เขากะโหลก ปราณบุรี">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <span class="district-badge">อ.ปราณบุรี</span>
+                  <h5 class="fw-bold" style="color: #0F2C59;">หาดเขากะโหลก & ต้นตาลสามพี่น้อง</h5>
+                  <p class="text-muted small">ชายหาดเงียบสงบ ถ่ายรูปเช็กอินแลนด์มาร์กต้นตาลสามพี่น้องริมหาดปากน้ำปราณ</p>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-pastel btn-sm w-50" onclick="updateMap('วนอุทยานท้าวโกษา เขากะโหลก (อ.ปราณบุรี)', 'https://maps.google.com/maps?q=เขากะโหลก%20ปราณบุรี&t=&z=14&ie=UTF8&iwloc=&output=embed')">📍 ดูแผนที่</button>
+                  <a href="plan.html" class="btn btn-outline-primary btn-sm w-50 rounded-3">เพิ่มลงแผน</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= อ.สามร้อยยอด ================= -->
+          <div class="col-md-6 place-item" data-district="อ.สามร้อยยอด">
+            <div class="card custom-card h-100">
+              <img src="images/66.jpg" style="height: 180px;" alt="ถ้ำพระยานคร">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <span class="district-badge">อ.สามร้อยยอด</span>
+                  <h5 class="fw-bold" style="color: #0F2C59;">ถ้ำพระยานคร & หาดแหลมศาลา</h5>
+                  <p class="text-muted small">ชมความงดงามของพระที่นั่งคูหาคฤหาสน์ภายในถ้ำพระยานคร ยามแสงอาทิตย์ส่องลงมาอย่างน่าอัศจรรย์</p>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-pastel btn-sm w-50" onclick="updateMap('ถ้ำพระยานคร (อ.สามร้อยยอด)', 'https://maps.google.com/maps?q=ถ้ำพระยานคร%20สามร้อยยอด&t=&z=14&ie=UTF8&iwloc=&output=embed')">📍 ดูแผนที่</button>
+                  <a href="plan.html" class="btn btn-outline-primary btn-sm w-50 rounded-3">เพิ่มลงแผน</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 place-item" data-district="อ.สามร้อยยอด">
+            <div class="card custom-card h-100">
+              <img src="images/555.jpg" style="height: 180px;" alt="บึงบัวสามร้อยยอด">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <span class="district-badge">อ.สามร้อยยอด</span>
+                  <h5 class="fw-bold" style="color: #0F2C59;">ศูนย์ศึกษาธรรมชาติบึงบัวสามร้อยยอด</h5>
+                  <p class="text-muted small">เดินสะพานไม้กลางบึงบัวขนาดใหญ่ ชมวิวเทือกเขาหินปูนสลับซับซ้อนและนกน้ำนานาชนิด</p>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-pastel btn-sm w-50" onclick="updateMap('บึงบัวสามร้อยยอด (อ.สามร้อยยอด)', 'https://maps.google.com/maps?q=บึงบัวสามร้อยยอด&t=&z=14&ie=UTF8&iwloc=&output=embed')">📍 ดูแผนที่</button>
+                  <a href="plan.html" class="btn btn-outline-primary btn-sm w-50 rounded-3">เพิ่มลงแผน</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= อ.กุยบุรี ================= -->
+          <div class="col-md-6 place-item" data-district="อ.กุยบุรี">
+            <div class="card custom-card h-100">
+              <img src="images/823.jpg" style="height: 180px;" alt="อุทยานแห่งชาติกุยบุรี">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <span class="district-badge">อ.กุยบุรี</span>
+                  <h5 class="fw-bold" style="color: #0F2C59;">อุทยานแห่งชาติกุยบุรี (ซาฟารีเมืองไทย)</h5>
+                  <p class="text-muted small">แหล่งชมช้างป่าและฝูงกระทิงตามธรรมชาติที่สมบูรณ์ที่สุดแห่งหนึ่งในประเทศไทย พร้อมจุดกางเต็นท์</p>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-pastel btn-sm w-50" onclick="updateMap('อุทยานแห่งชาติกุยบุรี (อ.กุยบุรี)', 'https://maps.google.com/maps?q=อุทยานแห่งชาติกุยบุรี%20ประจวบคีรีขันธ์&t=&z=13&ie=UTF8&iwloc=&output=embed')">📍 ดูแผนที่</button>
+                  <a href="plan.html" class="btn btn-outline-primary btn-sm w-50 rounded-3">เพิ่มลงแผน</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 place-item" data-district="อ.กุยบุรี">
+            <div class="card custom-card h-100">
+              <img src="images/999.jpg" style="height: 180px;" alt="อ่างเก็บน้ำยางชุม กุยบุรี">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <span class="district-badge">อ.กุยบุรี</span>
+                  <h5 class="fw-bold" style="color: #0F2C59;">อ่างเก็บน้ำยางชุม & หาดบ่อนอก</h5>
+                  <p class="text-muted small">ชมวิวพระอาทิตย์ตกริมอ่างเก็บน้ำท่ามกลางหุบเขา และพักผ่อนริมชายหาดบ่อนอกอันเงียบสงบ</p>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-pastel btn-sm w-50" onclick="updateMap('อ่างเก็บน้ำยางชุม (อ.กุยบุรี)', 'https://maps.google.com/maps?q=อ่างเก็บน้ำยางชุม%20กุยบุรี&t=&z=13&ie=UTF8&iwloc=&output=embed')">📍 ดูแผนที่</button>
+                  <a href="plan.html" class="btn btn-outline-primary btn-sm w-50 rounded-3">เพิ่มลงแผน</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= อ.ทับสะแก ================= -->
+          <div class="col-md-6 place-item" data-district="อ.ทับสะแก">
+            <div class="card custom-card h-100">
+              <img src="images/895.jpg" style="height: 180px;" alt="หาดวนกร ทับสะแก">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <span class="district-badge">อ.ทับสะแก</span>
+                  <h5 class="fw-bold" style="color: #0F2C59;">อุทยานแห่งชาติหาดวนกร & เกาะจาน</h5>
+                  <p class="text-muted small">สัมผัสแนวทิวสนยาวเลียบชายหาดอันเงียบสงบ นั่งเรือไปดำน้ำตื้นดูปะการังที่เกาะจานและเกาะท้ายทรีย์</p>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-pastel btn-sm w-50" onclick="updateMap('อุทยานแห่งชาติหาดวนกร (อ.ทับสะแก)', 'https://maps.google.com/maps?q=อุทยานแห่งชาติหาดวนกร%20ทับสะแก&t=&z=14&ie=UTF8&iwloc=&output=embed')">📍 ดูแผนที่</button>
+                  <a href="plan.html" class="btn btn-outline-primary btn-sm w-50 rounded-3">เพิ่มลงแผน</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 place-item" data-district="อ.ทับสะแก">
+            <div class="card custom-card h-100">
+              <img src="images/000.jpg" style="height: 180px;" alt="น้ำตกห้วยยาง ทับสะแก">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <span class="district-badge">อ.ทับสะแก</span>
+                  <h5 class="fw-bold" style="color: #0F2C59;">อุทยานแห่งชาติน้ำตกห้วยยาง</h5>
+                  <p class="text-muted small">น้ำตกสวย 7 ชั้นกลางป่าธรรมชาติ น้ำใสเย็นสบายตลอดปี พร้อมจุดชมวิวเขาหลวง</p>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-pastel btn-sm w-50" onclick="updateMap('น้ำตกห้วยยาง (อ.ทับสะแก)', 'https://maps.google.com/maps?q=น้ำตกห้วยยาง%20ทับสะแก&t=&z=14&ie=UTF8&iwloc=&output=embed')">📍 ดูแผนที่</button>
+                  <a href="plan.html" class="btn btn-outline-primary btn-sm w-50 rounded-3">เพิ่มลงแผน</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= อ.บางสะพาน ================= -->
+          <div class="col-md-6 place-item" data-district="อ.บางสะพาน">
+            <div class="card custom-card h-100">
+              <img src="images/02.jpg" style="height: 180px;" alt="หาดบ้านกรูด บางสะพาน">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <span class="district-badge">อ.บางสะพาน</span>
+                  <h5 class="fw-bold" style="color: #0F2C59;">หาดบ้านกรูด & พระมหาธาตุเจดีย์ภักดีประกาศ</h5>
+                  <p class="text-muted small">ชายหาดยาวกว่า 12 กม. พร้อมขึ้นเขาธงชัยสักการะพระมหาธาตุเจดีย์ริมทะเลสุดอลังการที่วัดทางสาย</p>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-pastel btn-sm w-50" onclick="updateMap('หาดบ้านกรูด บางสะพาน (อ.บางสะพาน)', 'https://maps.google.com/maps?q=หาดบ้านกรูด%20บางสะพาน&t=&z=14&ie=UTF8&iwloc=&output=embed')">📍 ดูแผนที่</button>
+                  <a href="plan.html" class="btn btn-outline-primary btn-sm w-50 rounded-3">เพิ่มลงแผน</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 place-item" data-district="อ.บางสะพาน">
+            <div class="card custom-card h-100">
+              <img src="images/03.jpg" style="height: 180px;" alt="อ่าวบ่อทองหลาง บางสะพาน">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <span class="district-badge">อ.บางสะพาน</span>
+                  <h5 class="fw-bold" style="color: #0F2C59;">อ่าวบ่อทองหลาง & ทะเลแหวกบางสะพาน</h5>
+                  <p class="text-muted small">อ่าวรูปโค้งเสี้ยวจันทร์ น้ำทะเลใสสีมรกต ยามน้ำลดจะเกิดสันทรายทะเลแหวกเชื่อมไปยังเกาะเล็ก ๆ</p>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-pastel btn-sm w-50" onclick="updateMap('อ่าวบ่อทองหลาง (อ.บางสะพาน)', 'https://maps.google.com/maps?q=อ่าวบ่อทองหลาง%20บางสะพาน&t=&z=14&ie=UTF8&iwloc=&output=embed')">📍 ดูแผนที่</button>
+                  <a href="plan.html" class="btn btn-outline-primary btn-sm w-50 rounded-3">เพิ่มลงแผน</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= อ.บางสะพานน้อย ================= -->
+          <div class="col-md-6 place-item" data-district="อ.บางสะพานน้อย">
+            <div class="card custom-card h-100">
+              <img src="images/055.jpg" style="height: 180px;" alt="เกาะทะลุ บางสะพานน้อย">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <span class="district-badge">อ.บางสะพานน้อย</span>
+                  <h5 class="fw-bold" style="color: #0F2C59;">เกาะทะลุ & หาดฝั่งแดง</h5>
+                  <p class="text-muted small">สวรรค์ของคนรักการดำน้ำตื้น ชมปะการังน้ำตื้นและช่องหินทะลุ รวมถึงหน้าผาดินสีแดงริมทะเลที่หาดฝั่งแดง</p>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button class="btn btn-pastel btn-sm w-50" onclick="updateMap('เกาะทะลุ บางสะพานน้อย (อ.บางสะพานน้อย)', 'https://maps.google.com/maps?q=เกาะทะลุ%20บางสะพานน้อย&t=&z=13&ie=UTF8&iwloc=&output=embed')">📍 ดูแผนที่</button>
+                  <a href="plan.html" class="btn btn-outline-primary btn-sm w-50 rounded-3">เพิ่มลงแผน</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ข้อความแจ้งเตือนเมื่อค้นหาไม่พบ -->
+        <div id="noResult" class="alert alert-info text-center mt-3 d-none">
+          ไม่พบสถานที่ท่องเที่ยวหรืออำเภอที่ค้นหา ลองเลือก "ทุกอำเภอ" หรือพิมพ์คำค้นหาอื่นดูนะครับ
+        </div>
+      </div>
+
+      <!-- ฝั่งขวา: แผนที่ Google Maps -->
+      <div class="col-lg-5">
+        <div class="bg-white p-3 rounded-4 shadow-sm sticky-top" style="top: 90px;">
+          <h5 class="fw-bold mb-2" style="color: #0F2C59;">🗺️ แผนที่: <span id="mapTitle" class="text-primary">อ่าวมะนาว (อ.เมืองประจวบฯ)</span></h5>
+          <iframe id="googleMapFrame" class="w-100 rounded-3 border-0" style="height: 520px;" src="https://maps.google.com/maps?q=อ่าวมะนาว%20ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ส่วนท้ายเว็บไซต์ -->
+  <footer>
+    <p class="mb-0">&copy; 2026 เว็บไซต์เที่ยวบ้านเรา | จัดทำโดย พิมพ์นิภา คงศรี (รหัส 022)</p>
+  </footer>
+
+  <!-- Bootstrap 5 JS และสคริปต์ค้นหาด้วยอำเภอ/ชื่อสถานที่ -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function filterPlaces() {
+      const selectedDistrict = document.getElementById('districtSelect').value.toLowerCase();
+      const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+      const items = document.querySelectorAll('.place-item');
+      let visibleCount = 0;
+
+      items.forEach(item => {
+        const district = item.getAttribute('data-district').toLowerCase();
+        const fullText = (district + ' ' + item.innerText).toLowerCase();
+
+        const matchDistrict = (selectedDistrict === 'all' || district === selectedDistrict);
+        const matchKeyword = fullText.includes(keyword);
+
+        if (matchDistrict && matchKeyword) {
+          item.classList.remove('d-none');
+          visibleCount++;
+        } else {
+          item.classList.add('d-none');
+        }
+      });
+
+      document.getElementById('resultCounter').textContent = `พบสถานที่ท่องเที่ยว ${visibleCount} แห่ง`;
+      document.getElementById('noResult').classList.toggle('d-none', visibleCount > 0);
+    }
+
+    function resetFilter() {
+      document.getElementById('districtSelect').value = 'all';
+      document.getElementById('searchInput').value = '';
+      filterPlaces();
+    }
+
+    function updateMap(placeName, mapUrl) {
+      document.getElementById('mapTitle').textContent = placeName;
+      document.getElementById('googleMapFrame').src = mapUrl;
+    }
+  </script>
+</body>
+</html>

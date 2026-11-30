@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>วางแผนเที่ยว - เที่ยวบ้านเรา</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .plan-card {
+      background-color: #FFFFFF;
+      border-radius: 18px;
+      box-shadow: 0 4px 18px rgba(30, 58, 95, 0.07);
+      border: none;
+    }
+    .table-custom thead th {
+      background-color: #B8D8F8;
+      color: #0F2C59;
+      border: none;
+      padding: 14px 16px;
+    }
+    .table-custom tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #E2EEFA;
+    }
+    .time-badge {
+      background-color: #E0EFFE;
+      color: #0056B3;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- แถบเมนูด้านบน -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">🌊 เที่ยวบ้านเรา</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+          <li class="nav-item"><a class="nav-link" href="places.html">ที่เที่ยว</a></li>
+          <li class="nav-item"><a class="nav-link" href="food.html">อาหาร</a></li>
+          <li class="nav-item"><a class="nav-link active" href="plan.html">วางแผนเที่ยว</a></li>
+          <li class="nav-item"><a class="nav-link" href="travel.html">ข้อมูลการเดินทาง</a></li>
+          <li class="nav-item ms-lg-2"><a class="nav-link btn-login-nav" href="login.html">เข้าสู่ระบบ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- เนื้อหาหลัก -->
+  <main class="container my-4">
+    <h1 class="text-center section-heading mb-3">วางแผนเที่ยวเมืองประจวบ 1 วัน</h1>
+    <p class="text-center text-muted mb-4">ตารางแนะนำเส้นทางท่องเที่ยว One Day Trip พร้อมเพิ่มหรือแก้ไขรายการเที่ยวของคุณเองได้</p>
+
+    <div class="row g-4">
+      <!-- ฝั่งซ้าย: ฟอร์มเพิ่มรายการเที่ยวส่วนตัว -->
+      <div class="col-lg-4">
+        <div class="card plan-card p-4">
+          <h5 class="fw-bold mb-3" style="color: #0F2C59;">✏️ เพิ่มจุดหมายลงแผนเที่ยว</h5>
+          <form id="addPlanForm" onsubmit="addPlanItem(event)">
+            <div class="mb-3">
+              <label for="planTime" class="form-label fw-medium">ช่วงเวลา</label>
+              <input type="text" class="form-control rounded-3" id="planTime" placeholder="เช่น 10.30 - 11.30 น." required>
+            </div>
+            <div class="mb-3">
+              <label for="planPlace" class="form-label fw-medium">สถานที่ / ร้านอาหาร</label>
+              <input type="text" class="form-control rounded-3" id="planPlace" placeholder="เช่น อ่าวมะนาว, ตลาดสด" required>
+            </div>
+            <div class="mb-3">
+              <label for="planDetail" class="form-label fw-medium">รายละเอียดกิจกรรม</label>
+              <textarea class="form-control rounded-3" id="planDetail" rows="2" placeholder="เช่น ถ่ายรูป เล่นน้ำ ซื้อของฝาก" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 rounded-3 fw-semibold">+ เพิ่มลงตาราง</button>
+          </form>
+
+          <hr class="my-4">
+          <div class="d-grid gap-2">
+            <button type="button" class="btn btn-pastel btn-sm" onclick="window.print()">🖨️ พิมพ์แผนการเดินทาง</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm rounded-3" onclick="resetPlan()">🔄 คืนค่าตารางเริ่มต้น</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ฝั่งขวา: ตารางแพลนเที่ยว -->
+      <div class="col-lg-8">
+        <div class="card plan-card p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0" style="color: #0F2C59;">🗓️ กำหนดการเดินทาง (One Day Trip)</h5>
+            <span class="badge bg-primary rounded-pill" id="itemCount">5 รายการ</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover table-custom align-middle mb-0">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">ช่วงเวลา</th>
+                  <th style="width: 30%;">สถานที่ / กิจกรรม</th>
+                  <th>รายละเอียดแนะนำ</th>
+                  <th style="width: 10%;" class="text-center">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="planTableBody">
+                <tr>
+                  <td><span class="time-badge">07.00 - 08.30 น.</span></td>
+                  <td class="fw-bold">สะพานปลาอ่าวประจวบ & ตลาดสด</td>
+                  <td>ชมพระอาทิตย์ขึ้นริมทะเล เดินเลือกซื้ออาหารเช้าและของกินพื้นถิ่น</td>
+                  <td class="text-center"><button class="btn btn-sm btn-outline-danger rounded-3" onclick="removeRow(this)">ลบ</button></td>
+                </tr>
+                <tr>
+                  <td><span class="time-badge">09.00 - 10.30 น.</span></td>
+                  <td class="fw-bold">ศาลหลักเมืองประจวบคีรีขันธ์</td>
+                  <td>สักการะขอพรเพื่อความเป็นสิริมงคล และถ่ายภาพสถาปัตยกรรม</td>
+                  <td class="text-center"><button class="btn btn-sm btn-outline-danger rounded-3" onclick="removeRow(this)">ลบ</button></td>
+                </tr>
+                <tr>
+                  <td><span class="time-badge">11.00 - 15.30 น.</span></td>
+                  <td class="fw-bold">อ่าวมะนาว (กองบิน 5)</td>
+                  <td>รับประทานอาหารกลางวันริมชายหาด เล่นน้ำทะเล พักผ่อนใต้ทิวสน</td>
+                  <td class="text-center"><button class="btn btn-sm btn-outline-danger rounded-3" onclick="removeRow(this)">ลบ</button></td>
+                </tr>
+                <tr>
+                  <td><span class="time-badge">16.00 - 17.30 น.</span></td>
+                  <td class="fw-bold">เขาล้อมหมวก</td>
+                  <td>แวะให้อาหารค่างแว่นถิ่นใต้ และเดินเล่นรับลมเย็นช่วงบ่ายแก่ ๆ</td>
+                  <td class="text-center"><button class="btn btn-sm btn-outline-danger rounded-3" onclick="removeRow(this)">ลบ</button></td>
+                </tr>
+                <tr>
+                  <td><span class="time-badge">18.00 - 20.00 น.</span></td>
+                  <td class="fw-bold">ถนนคนเดินริมอ่าวประจวบ</td>
+                  <td>เดินชิมอาหารทะเลปิ้งย่างและซื้อของฝากก่อนเดินทางกลับ</td>
+                  <td class="text-center"><button class="btn btn-sm btn-outline-danger rounded-3" onclick="removeRow(this)">ลบ</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ส่วนท้ายเว็บไซต์ -->
+  <footer>
+    <p class="mb-0">&copy; 2026 เว็บไซต์เที่ยวบ้านเรา | จัดทำโดย พิมพ์นิภา คงศรี (รหัส 022)</p>
+  </footer>
+
+  <!-- Bootstrap 5 JS และสคริปต์เพิ่ม-ลบรายการในตาราง -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const tbody = document.getElementById('planTableBody');
+    const defaultHTML = tbody.innerHTML;
+
+    function updateCount() {
+      const rows = tbody.querySelectorAll('tr').length;
+      document.getElementById('itemCount').textContent = rows + ' รายการ';
+    }
+
+    function addPlanItem(event) {
+      event.preventDefault();
+      const time = document.getElementById('planTime').value.trim();
+      const place = document.getElementById('planPlace').value.trim();
+      const detail = document.getElementById('planDetail').value.trim();
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><span class="time-badge">${time}</span></td>
+        <td class="fw-bold">${place}</td>
+        <td>${detail}</td>
+        <td class="text-center"><button class="btn btn-sm btn-outline-danger rounded-3" onclick="removeRow(this)">ลบ</button></td>
+      `;
+      tbody.appendChild(tr);
+
+      document.getElementById('addPlanForm').reset();
+      updateCount();
+    }
+
+    function removeRow(btn) {
+      btn.closest('tr').remove();
+      updateCount();
+    }
+
+    function resetPlan() {
+      tbody.innerHTML = defaultHTML;
+      updateCount();
+    }
+  </script>
+</body>
+</html>

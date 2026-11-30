@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ข้อมูลการเดินทาง - เที่ยวบ้านเรา</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .travel-icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background-color: #E0EFFE;
+      color: #0066CC;
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .route-box {
+      background-color: #FFFFFF;
+      border-radius: 18px;
+      box-shadow: 0 4px 18px rgba(30, 58, 95, 0.07);
+    }
+    .result-banner {
+      background-color: #F0F7FF;
+      border-left: 5px solid #3A86FF;
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    /* สไตล์สำหรับรูปภาพที่กดขยายใหญ่ได้ */
+    .zoomable-wrapper {
+      position: relative;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .zoomable-wrapper img {
+      transition: transform 0.35s ease;
+    }
+    .zoomable-wrapper:hover img {
+      transform: scale(1.03);
+    }
+    .zoom-hint-badge {
+      position: absolute;
+      bottom: 15px;
+      right: 15px;
+      background-color: rgba(15, 44, 89, 0.85);
+      color: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- แถบเมนูด้านบน -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">🌊 เที่ยวบ้านเรา</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+          <li class="nav-item"><a class="nav-link" href="places.html">ที่เที่ยว</a></li>
+          <li class="nav-item"><a class="nav-link" href="food.html">อาหาร</a></li>
+          <li class="nav-item"><a class="nav-link" href="plan.html">วางแผนเที่ยว</a></li>
+          <li class="nav-item"><a class="nav-link active" href="travel.html">ข้อมูลการเดินทาง</a></li>
+          <li class="nav-item ms-lg-2"><a class="nav-link btn-login-nav" href="login.html">เข้าสู่ระบบ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- เนื้อหาหลัก -->
+  <main class="container my-4">
+    <h1 class="text-center section-heading mb-3">แผนที่และข้อมูลการเดินทาง</h1>
+    <p class="text-center text-muted mb-4">เส้นทางท่องเที่ยวจ.ประจวบคีรีขันธ์ เดินทางสะดวกเชื่อมถึงกันทุกจุด</p>
+
+    <!-- แบนเนอร์ภาพแผนที่ท่องเที่ยว (คลิกเพื่อขยายใหญ่ได้) -->
+    <div class="card custom-card mb-5">
+      <div class="zoomable-wrapper" data-bs-toggle="modal" data-bs-target="#mapZoomModal">
+        <img src="images/maptravel.jpg" style="height: 390px; width: 100%; object-fit: cover;" alt="แผนที่ท่องเที่ยวประจวบคีรีขันธ์">
+        <span class="zoom-hint-badge">🔍 คลิกที่รูปเพื่อขยายใหญ่</span>
+      </div>
+      <div class="card-body text-center p-4">
+        <h4 class="fw-bold mb-2" style="color: #0F2C59;">เส้นทางท่องเที่ยว จ. ประจวบคีรีขันธ์</h4>
+        <p class="text-muted mb-0">สถานที่ท่องเที่ยวหลักและตลาดสดตั้งอยู่ในรัศมีใกล้เคียงกัน ใช้เวลาเดินทางระหว่างจุดเพียง 5 - 10 นาที</p>
+      </div>
+    </div>
+
+    <!-- วิธีการเดินทางมายังประจวบคีรีขันธ์ 3 รูปแบบ -->
+    <h2 class="text-center section-heading mb-4">วิธีเดินทางมาประจวบคีรีขันธ์</h2>
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="card custom-card h-100 p-3">
+          <div class="card-body">
+            <div class="travel-icon-box">🚗</div>
+            <h4 class="fw-bold mb-2" style="color: #0F2C59;">รถยนต์ส่วนตัว</h4>
+            <p class="text-muted mb-3">ใช้เส้นทางถนนเพชรเกษม (ทางหลวงหมายเลข 4) มุ่งหน้าลงใต้ ระยะทางจากกรุงเทพฯ ประมาณ 280 กม. ใช้เวลาเดินทางราว 3.5 - 4 ชั่วโมง</p>
+            <span class="badge bg-info text-dark">สะดวกและคล่องตัวที่สุด</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card custom-card h-100 p-3">
+          <div class="card-body">
+            <div class="travel-icon-box">🚆</div>
+            <h4 class="fw-bold mb-2" style="color: #0F2C59;">รถไฟ</h4>
+            <p class="text-muted mb-3">ขึ้นรถไฟสายใต้จากสถานีกรุงเทพอภิวัฒน์ มาลงที่ <strong>สถานีรถไฟประจวบคีรีขันธ์</strong> ซึ่งตั้งอยู่ใจกลางเมือง ใกล้ศาลหลักเมืองและตลาดสด</p>
+            <span class="badge bg-primary">ชมวิวธรรมชาติตลอดสาย</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card custom-card h-100 p-3">
+          <div class="card-body">
+            <div class="travel-icon-box">🚐</div>
+            <h4 class="fw-bold mb-2" style="color: #0F2C59;">รถตู้โดยสารประจำทาง</h4>
+            <p class="text-muted mb-3">ขึ้นรถตู้สายกรุงเทพฯ - ประจวบคีรีขันธ์ จากสถานีขนส่งสายใต้ใหม่ หรือหมอชิต 2 ลงรถในตัวเมืองแล้วต่อรถสามล้อรับจ้างหรือเช่ามอเตอร์ไซค์ได้ทันที</p>
+            <span class="badge bg-success">มีรถออกทุกชั่วโมง</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- เครื่องมือคำนวณระยะทางและเวลาเดินทางในตัวเมือง -->
+    <div class="route-box p-4 p-md-5 mb-4">
+      <h4 class="fw-bold mb-3" style="color: #0F2C59;">🧭 เช็กระยะทางและเวลาเดินทางระหว่างจุดเช็กอิน</h4>
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label for="startPoint" class="form-label fw-medium">จุดเริ่มต้น</label>
+          <select id="startPoint" class="form-select rounded-3 py-2">
+            <option value="station">สถานีรถไฟประจวบ / ศาลหลักเมือง</option>
+            <option value="market">ตลาดสดเทศบาลเมืองประจวบ</option>
+            <option value="sapanpla">สะพานปลาอ่าวประจวบ</option>
+            <option value="aomanow">อ่าวมะนาว / เขาล้อมหมวก</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label for="endPoint" class="form-label fw-medium">จุดหมายปลายทาง</label>
+          <select id="endPoint" class="form-select rounded-3 py-2">
+            <option value="aomanow">อ่าวมะนาว / เขาล้อมหมวก</option>
+            <option value="sapanpla">สะพานปลาอ่าวประจวบ</option>
+            <option value="market">ตลาดสดเทศบาลเมืองประจวบ</option>
+            <option value="station">สถานีรถไฟประจวบ / ศาลหลักเมือง</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <button type="button" class="btn btn-primary w-100 py-2 rounded-3 fw-semibold" onclick="checkRoute()">คำนวณเส้นทาง</button>
+        </div>
+      </div>
+
+      <div id="routeResult" class="result-banner mt-4">
+        <div class="fw-bold text-primary mb-1" id="routeTitle">เส้นทาง: สถานีรถไฟประจวบ / ศาลหลักเมือง ➔ อ่าวมะนาว / เขาล้อมหมวก</div>
+        <div class="text-dark" id="routeDesc">ระยะทางประมาณ 3.5 กิโลเมตร | ใช้เวลาเดินทางโดยรถยนต์/มอเตอร์ไซค์ประมาณ 7 นาที (ผ่านถนนเลียบชายหาดอ่าวประจวบเข้าสู่กองบิน 5)</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal แสดงรูปแผนที่ขยายใหญ่เต็มตา -->
+  <div class="modal fade" id="mapZoomModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+        <div class="modal-header" style="background-color: #B8D8F8; color: #0F2C59;">
+          <h5 class="modal-title fw-bold">🗺️ แผนที่เส้นทางท่องเที่ยว จ.ประจวบคีรีขันธ์</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-2 bg-dark text-center">
+          <img src="images/maptravel.jpg" class="img-fluid rounded-3" style="max-height: 82vh; width: auto;" alt="แผนที่ขยายใหญ่">
+        </div>
+        <div class="modal-footer justify-content-between" style="background-color: #F0F7FF;">
+          <small class="text-muted">คลิกปุ่มปิดด้านขวา หรือคลิกพื้นที่ว่างนอกกรอบเพื่อกลับสู่หน้าหลัก</small>
+          <button type="button" class="btn btn-primary rounded-3 px-4" data-bs-dismiss="modal">ปิดหน้าต่าง</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ส่วนท้ายเว็บไซต์ -->
+  <footer>
+    <p class="mb-0">&copy; 2026 เว็บไซต์เที่ยวบ้านเรา | จัดทำโดย พิมพ์นิภา คงศรี (รหัส 022)</p>
+  </footer>
+
+  <!-- Bootstrap 5 JS และสคริปต์คำนวณเส้นทาง -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const names = {
+      station: 'สถานีรถไฟประจวบ / ศาลหลักเมือง',
+      market: 'ตลาดสดเทศบาลเมืองประจวบ',
+      sapanpla: 'สะพานปลาอ่าวประจวบ',
+      aomanow: 'อ่าวมะนาว / เขาล้อมหมวก'
+    };
+
+    const routesData = {
+      'station-aomanow': 'ระยะทางประมาณ 3.5 กิโลเมตร | ใช้เวลาเดินทางประมาณ 7 นาที (วิ่งเลียบชายหาดอ่าวประจวบมุ่งหน้าเข้ากองบิน 5)',
+      'station-sapanpla': 'ระยะทางประมาณ 1.5 กิโลเมตร | ใช้เวลาเดินทางประมาณ 4 นาที (ตรงไปทางชายหาดอ่าวประจวบแล้วเลี้ยวซ้าย)',
+      'station-market': 'ระยะทางประมาณ 600 เมตร | ใช้เวลาเดินทางประมาณ 2 นาที (หรือเดินเท้าประมาณ 7 นาที)',
+      'market-aomanow': 'ระยะทางประมาณ 3.8 กิโลเมตร | ใช้เวลาเดินทางประมาณ 8 นาที (ออกถนนเลียบชายหาดมุ่งหน้าทิศใต้สู่กองบิน 5)',
+      'market-sapanpla': 'ระยะทางประมาณ 1.6 กิโลเมตร | ใช้เวลาเดินทางประมาณ 4 นาที',
+      'sapanpla-aomanow': 'ระยะทางประมาณ 4.2 กิโลเมตร | ใช้เวลาเดินทางประมาณ 9 นาที (ขับเลียบถนนชายหาดอ่าวประจวบตลอดสาย)'
+    };
+
+    function checkRoute() {
+      const start = document.getElementById('startPoint').value;
+      const end = document.getElementById('endPoint').value;
+      const titleEl = document.getElementById('routeTitle');
+      const descEl = document.getElementById('routeDesc');
+
+      if (start === end) {
+        titleEl.textContent = 'คุณเลือกจุดเริ่มต้นและจุดหมายเดียวกัน';
+        descEl.textContent = 'กรุณาเลือกจุดหมายปลายทางที่แตกต่างจากจุดเริ่มต้นครับ';
+        return;
+      }
+
+      const key1 = `${start}-${end}`;
+      const key2 = `${end}-${start}`;
+      const info = routesData[key1] || routesData[key2];
+
+      titleEl.textContent = `เส้นทาง: ${names[start]} ➔ ${names[end]}`;
+      descEl.textContent = info;
+    }
+  </script>
+</body>
+</html>
